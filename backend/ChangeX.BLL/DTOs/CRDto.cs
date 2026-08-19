@@ -10,6 +10,7 @@ namespace ChangeX.BLL.DTOs
         public decimal ManHourRate { get; set; }
         public DateOnly StartDate { get; set; }
         public DateOnly FinishDate { get; set; }
+        public Guid CurrentStatusID { get; set; }
         public Guid ProjectID { get; set; }
     }
 }
