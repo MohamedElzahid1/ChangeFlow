@@ -1,5 +1,7 @@
-﻿using System;
+using ChangeX.DAL.Entities;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace ChangeX.BLL.DTOs
@@ -11,5 +13,6 @@ namespace ChangeX.BLL.DTOs
         public string? Description { get; set; }
         public string? Address { get; set; }
         public string ContactInfo { get; set; } = string.Empty;
+        public Guid? DefaultContactID { get; set; }
     }
 }
