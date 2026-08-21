@@ -355,6 +355,10 @@ namespace ChangeX.DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("SystemRole")
                         .HasColumnType("bit");
 
