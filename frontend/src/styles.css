@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  /* Figma ChangeX palette */
+  --background: #f1f3f4;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #321e48;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ff;
+  --secondary-foreground: #3b224e;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f4f0f7;
+  --accent-foreground: #3b224e;
+  --destructive: #e53e3e;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #321e48;
+
+  --sidebar: #321e48;
+  --sidebar-admin: #1a0f2e;
+  --sidebar-foreground: #ffffff;
+  --sidebar-muted: #c4b5d1;
+  --sidebar-active: rgba(255, 255, 255, 0.14);
+
+  --approve: #65dcd5;
+  --approve-foreground: #ffffff;
+  --reject: #fdf0ee;
+  --reject-foreground: #e74c3c;
+  --rework: #f5a623;
+
+  --status-pending: #fef6e9;
+  --status-pending-foreground: #f5a623;
+  --status-progress: #dbeafe;
+  --status-progress-foreground: #1d4ed8;
+  --status-rework: #fff7ed;
+  --status-rework-foreground: #c2410c;
+  --status-accepted: #d9fff4;
+  --status-accepted-foreground: #2ebfb6;
+  --status-rejected: #fdf0ee;
+  --status-rejected-foreground: #e74c3c;
+  --status-delivered: #d9fff4;
+  --status-delivered-foreground: #2ebfb6;
+  --status-completed: #d9fff4;
+  --status-completed-foreground: #2ebfb6;
+
+  --priority-low: #f1f5f9;
+  --priority-low-foreground: #64748b;
+  --priority-medium: #fef6e9;
+  --priority-medium-foreground: #f5a623;
+  --priority-high: #fff0e6;
+  --priority-high-foreground: #ff6b00;
+  --priority-critical: #fdf0ee;
+  --priority-critical-foreground: #e74c3c;
+}
+
+.dark {
+  --background: #1a1224;
+  --foreground: #f8fafc;
+  --card: #241833;
+  --card-foreground: #f8fafc;
+  --muted: #2d2140;
+  --muted-foreground: #cbd5e1;
+  --border: #3d2d52;
+  --input: #3d2d52;
+  --accent: #2d2140;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-admin: var(--sidebar-admin);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-approve: var(--approve);
+  --color-approve-foreground: var(--approve-foreground);
+  --color-reject: var(--reject);
+  --color-reject-foreground: var(--reject-foreground);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-foreground: var(--status-pending-foreground);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-foreground: var(--status-progress-foreground);
+  --color-status-rework: var(--status-rework);
+  --color-status-rework-foreground: var(--status-rework-foreground);
+  --color-status-accepted: var(--status-accepted);
+  --color-status-accepted-foreground: var(--status-accepted-foreground);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-rejected-foreground: var(--status-rejected-foreground);
+  --color-status-delivered: var(--status-delivered);
+  --color-status-delivered-foreground: var(--status-delivered-foreground);
+  --color-status-completed: var(--status-completed);
+  --color-status-completed-foreground: var(--status-completed-foreground);
+
+  --color-priority-low: var(--priority-low);
+  --color-priority-low-foreground: var(--priority-low-foreground);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-medium-foreground: var(--priority-medium-foreground);
+  --color-priority-high: var(--priority-high);
+  --color-priority-high-foreground: var(--priority-high-foreground);
+  --color-priority-critical: var(--priority-critical);
+  --color-priority-critical-foreground: var(--priority-critical-foreground);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Outfit, Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+* {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgb(50 30 72 / 18%);
+}
+
+/* Smooth theme transition */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* Custom smooth scrollbar for horizontal board and tables */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+

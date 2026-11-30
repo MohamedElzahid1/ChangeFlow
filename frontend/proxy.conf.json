@@ -1,0 +1,14 @@
+{
+  "/api": {
+    "target": "https://localhost:7275",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/attachments": {
+    "target": "https://localhost:7275",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
