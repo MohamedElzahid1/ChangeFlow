@@ -19,18 +19,49 @@ I worked on this project during my internship.
 - **Backend:** ASP.NET Core Web API, Entity Framework Core, SQL Server, JWT
 - **Frontend:** Angular 18, Tailwind CSS
 
-## Getting started
+## How to run
 
-**Backend**
+### What you need
 
-Add your database connection string and JWT key to `backend/ChangeX.API/appsettings.json` (don't commit them), then:
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [Node.js](https://nodejs.org/) (v18 or newer)
+- SQL Server (local or online)
+- EF Core tools: `dotnet tool install --global dotnet-ef`
+
+### 1. Clone the repo
 
 ```bash
-cd backend/ChangeX.API
-dotnet run
+git clone https://github.com/MohamedElzahid1/ChangeFlow.git
+cd ChangeFlow
 ```
 
-**Frontend**
+### 2. Set up the backend
+
+Open `backend/ChangeX.API/appsettings.json` and fill in:
+
+- `ConnectionStrings:DefaultConnection` – your SQL Server connection string
+- `AppSettings:Token` – any long random string (used to sign login tokens)
+
+Don't commit these values.
+
+Create the database:
+
+```bash
+cd backend
+dotnet ef database update --project ChangeX.DAL --startup-project ChangeX.API
+```
+
+Run the API:
+
+```bash
+dotnet run --project ChangeX.API --launch-profile https
+```
+
+The API runs on https://localhost:7275
+
+### 3. Run the frontend
+
+In a new terminal:
 
 ```bash
 cd frontend
@@ -38,4 +69,4 @@ npm install
 npm start
 ```
 
-Then open http://localhost:4200
+Open http://localhost:4200 in your browser.
