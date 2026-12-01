@@ -364,3 +364,5 @@ FodyWeavers.xsd
 
 # VS Code
 .vscode/
+# Uploaded files (runtime data)
+ChangeX.API/wwwroot/attachments/
