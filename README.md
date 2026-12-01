@@ -25,7 +25,7 @@ I worked on this project during my internship.
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - [Node.js](https://nodejs.org/) (v18 or newer)
-- SQL Server (local or online)
+- [SQL Server Express](https://www.microsoft.com/sql-server/sql-server-downloads) (free) and [SSMS](https://learn.microsoft.com/sql/ssms/download-sql-server-management-studio-ssms) to view the database
 - EF Core tools: `dotnet tool install --global dotnet-ef`
 
 ### 1. Clone the repo
@@ -37,12 +37,7 @@ cd ChangeFlow
 
 ### 2. Set up the backend
 
-Open `backend/ChangeX.API/appsettings.json` and fill in:
-
-- `ConnectionStrings:DefaultConnection` – your SQL Server connection string
-- `AppSettings:Token` – any random string of at least 64 characters (used to sign login tokens)
-
-Don't commit these values.
+The project is already set up to use a local SQL Server Express instance (`localhost\SQLEXPRESS`), so there's nothing to configure. If your SQL Server has a different name, change the connection string in `backend/ChangeX.API/appsettings.Development.json`.
 
 Create the database:
 
@@ -58,6 +53,8 @@ dotnet run --project ChangeX.API --launch-profile https
 ```
 
 The API runs on https://localhost:7275
+
+To see the tables, open SSMS, connect to `localhost\SQLEXPRESS` and open the `ChangeFlow` database.
 
 ### 3. Run the frontend
 
@@ -78,4 +75,8 @@ The first time the API runs, it creates an admin account:
 - **Email:** admin@changeflow.com
 - **Password:** Admin@123
 
-Change this password after you log in (from the Users page). You can also pick your own by adding `SeedAdmin:Email` and `SeedAdmin:Password` to `appsettings.json` before the first run.
+Change this password after you log in (from the Users page). You can also pick your own by adding `SeedAdmin:Email` and `SeedAdmin:Password` to `appsettings.Development.json` before the first run.
+
+### Deploying
+
+The settings in `appsettings.Development.json` are for local use only. On a real server, set your own connection string and JWT key (at least 64 characters) in `appsettings.json` or as environment variables, and don't commit them.
