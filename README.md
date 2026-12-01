@@ -40,7 +40,7 @@ cd ChangeFlow
 Open `backend/ChangeX.API/appsettings.json` and fill in:
 
 - `ConnectionStrings:DefaultConnection` – your SQL Server connection string
-- `AppSettings:Token` – any long random string (used to sign login tokens)
+- `AppSettings:Token` – any random string of at least 64 characters (used to sign login tokens)
 
 Don't commit these values.
 
@@ -70,3 +70,12 @@ npm start
 ```
 
 Open http://localhost:4200 in your browser.
+
+### 4. Log in
+
+The first time the API runs, it creates an admin account:
+
+- **Email:** admin@changeflow.com
+- **Password:** Admin@123
+
+Change this password after you log in (from the Users page). You can also pick your own by adding `SeedAdmin:Email` and `SeedAdmin:Password` to `appsettings.json` before the first run.

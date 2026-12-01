@@ -7,6 +7,7 @@ using ChangeX.BLL.Mapping;
 using ChangeX.BLL.Services;
 using ChangeX.DAL.Database;
 using ChangeX.BLL.Interfaces;
+using ChangeX.BLL.Seeding;
 
 namespace ChangeX.API
 {
@@ -106,6 +107,7 @@ namespace ChangeX.API
             using (var scope = app.Services.CreateScope())
             {
                 var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
+                await AdminSeeder.SeedAsync(dbContext, app.Configuration);
             }
 
             await app.RunAsync();
